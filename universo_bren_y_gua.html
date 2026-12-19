@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El universo de Bren y Gua 💜</title>
+<style>
+:root{--lilac:#b99ae9;--deep:#6f4a9e;--pale:#f5efff;--pink:#f8dff0;--ink:#45365b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(145deg,#f7f0ff,#eee2ff 55%,#fff2fa);min-height:100vh}
+header{padding:26px 18px 18px;text-align:center;background:radial-gradient(circle at 15% 20%,#fff 0 5%,transparent 6%),linear-gradient(135deg,#d8c5fa,#f6dff1);border-bottom:3px dashed #b99ae9}
+h1{font-size:clamp(2rem,7vw,3.5rem);margin:8px 0;color:#68488e;line-height:1.05}header p{margin:8px auto;max-width:620px}
+.pill{display:inline-block;background:#fff9;padding:7px 13px;border-radius:99px;font-size:.85rem}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;position:sticky;top:0;background:#f8f2ffed;backdrop-filter:blur(8px);z-index:3;justify-content:flex-start}
+button,.tab{border:0;border-radius:18px;padding:11px 15px;background:#fff;color:var(--deep);font-weight:700;cursor:pointer;box-shadow:0 3px 10px #71559a18;white-space:nowrap}
+button:hover,.tab:hover{transform:translateY(-1px);background:#fdf8ff}
+main{max-width:980px;margin:22px auto;padding:0 15px 55px}
+section{display:none;background:#ffffffc9;border:1px solid #fff;border-radius:25px;padding:clamp(17px,4vw,28px);box-shadow:0 12px 35px #7552a018;margin-bottom:18px}
+section.active{display:block;animation:in .25s ease}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{color:#76539e;margin-top:0;font-size:1.65rem}.lead{font-size:1.05rem;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.tile{background:linear-gradient(140deg,#f7efff,#fff5fb);border:1px solid #eadcfb;border-radius:19px;padding:17px;min-height:125px}
+.tile h3{margin:3px 0 8px;color:#75529b}.emoji{font-size:1.7rem}
+textarea,input{width:100%;padding:12px;border:1px solid #d9c7ef;border-radius:13px;background:#fff;color:var(--ink);font:inherit;margin:6px 0}
+textarea{min-height:95px;resize:vertical}.small{font-size:.88rem;color:#796b89}
+.letter{background:#fff9fc;border:1px dashed #c9a9e9;border-radius:17px;padding:16px;margin:12px 0}
+.hidden-message{display:none;margin-top:12px;padding:13px;background:#f3eaff;border-radius:13px;line-height:1.5}.hidden-message.show{display:block}
+.polaroid{background:#fff;padding:10px 10px 17px;border-radius:7px;box-shadow:0 5px 15px #47335b22;transform:rotate(-1deg)}
+footer{text-align:center;padding:20px;color:#806c98}
+.edit-panel{display:none;background:#f1e7ff;border:2px dashed #ad8bd8;padding:16px;border-radius:18px;margin:15px 0}
+.edit-panel.open{display:block}.edit-note{background:#fff4d9;border-radius:12px;padding:12px;font-size:.9rem}
+.quiz-option{display:block;width:100%;text-align:left;margin:8px 0;white-space:normal}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#624482;color:white;padding:11px 16px;border-radius:99px;display:none;z-index:10}
+</style>
+</head>
+<body>
+<header>
+ <span class="pill">🐾 un rinconcito hecho con amor</span>
+ <h1 contenteditable="false" id="mainTitle">El universo de Bren y Gua</h1>
+ <p id="subtitle">Dos lobas, mil historias y un montón de boludeces lindas. 💜</p>
+ <div style="font-size:2rem;margin-top:10px">🐶 ✦ 💜 ✦ 🐦</div>
+</header>
+<nav aria-label="Secciones">
+ <button onclick="show('inicio')">🏠 Inicio</button><button onclick="show('cartas')">💌 Cartas</button><button onclick="show('snoopy')">🐶 Snoopy</button><button onclick="show('recuerdos')">📸 Recuerdos</button><button onclick="show('quiz')">🎮 Quiz</button><button onclick="show('secretos')">🎁 Sorpresas</button><button onclick="show('sentimental')">🫶 Nunca te dije</button><button onclick="show('delirio')">🤪 Delirio</button><button onclick="show('capsula')">⏳ Futuro</button>
+</nav>
+<main>
+<section id="inicio" class="active">
+ <h2>Holaaa, Gua 💜</h2>
+ <p class="lead">Bienvenida a este pequeño universo que armé para vos. Acá hay recuerdos, cartas, juegos, secretos y una cantidad preocupante de pavadas. Explorá todo: hay cositas escondidas.</p>
+ <div class="grid">
+  <div class="tile"><div class="emoji">💌</div><h3>Un montón para leer</h3><p>Cartitas y mensajes que esperan por vos.</p></div>
+  <div class="tile"><div class="emoji">🎮</div><h3>Un poco de competencia</h3><p>A ver cuánto nos conocemos realmente.</p></div>
+  <div class="tile"><div class="emoji">🐾</div><h3>Un rincón especial</h3><p>Porque Snoopy tenía que estar, obvio.</p></div>
+ </div>
+ <p class="small">Pista: tocá los botones de cada sección. Algunas sorpresas están escondidas.</p>
+</section>
+<section id="cartas">
+ <h2>💌 Cartitas para abrir</h2><p>Elegí un sobre. No vale abrirlos todos de golpe... bueno, sí vale.</p>
+ <div class="grid">
+  <div class="tile"><div class="emoji">✉️</div><h3>Para un día difícil</h3><button onclick="reveal('l1')">Abrir carta</button><div id="l1" class="hidden-message">Gua, si hoy no fue tu día, acordate de que no tenés que poder con todo siempre. Te quiero un montón y acá tenés una amiga para escucharte, distraerte o mandarte cualquier pavada hasta sacarte una sonrisa. 💜</div></div>
+  <div class="tile"><div class="emoji">💌</div><h3>Porque sí</h3><button onclick="reveal('l2')">Abrir carta</button><div id="l2" class="hidden-message">No hace falta una fecha especial para recordarte que sos importante para mí. Gracias por ser parte de mis días y de mis historias.</div></div>
+  <div class="tile"><div class="emoji">💟</div><h3>Una última cosita</h3><button onclick="reveal('l3')">Abrir carta</button><div id="l3" class="hidden-message">Si llegaste hasta acá, te mando un abrazo enorme en forma de página web. Atentamente: tu loba favorita (no se aceptan reclamos). JAJAJA.</div></div>
+ </div>
+</section>
+<section id="snoopy">
+ <h2>🐶 El rincón de Snoopy</h2>
+ <div class="tile"><div style="font-size:3.4rem;text-align:center">🐶 ☁️ 🐦</div><p class="lead" style="text-align:center">Club oficial de las lobas y sus acompañantes peludos.</p></div>
+ <div class="grid" style="margin-top:13px"><div class="tile"><h3>Regla número uno</h3><p>Siempre hay lugar para una pavada más.</p></div><div class="tile"><h3>Regla número dos</h3><p>Si hay algo rico para compartir, se comparte. (O se negocia).</p></div><div class="tile"><h3>Regla número tres</h3><p>La amistad incluye bancarse los delirios mutuamente.</p></div></div>
+ <p class="small">Podés reemplazar estos dibujitos con tus imágenes favoritas desde Modo edición.</p>
+</section>
+<section id="recuerdos">
+ <h2>📸 Nuestra historia</h2><p>Este espacio es para llenar de fotos, fechas y anécdotas de ustedes.</p>
+ <div class="grid">
+  <div class="polaroid"><div style="height:115px;background:#eee3fb;display:grid;place-items:center;font-size:2.4rem">📷</div><p contenteditable="true">Nuestro recuerdo favorito ✨</p></div>
+  <div class="polaroid"><div style="height:115px;background:#fbe8f4;display:grid;place-items:center;font-size:2.4rem">🫶</div><p contenteditable="true">Una anécdota que nunca olvidamos</p></div>
+ </div>
+ <div class="edit-note">En Modo edición podés escribir recuerdos y agregar fotos. Por ahora las fotos se muestran en este navegador.</div>
+ <div id="memoryList"></div>
+</section>
+<section id="quiz">
+ <h2>🎮 ¿Cuánto nos conocemos?</h2><p>Mini quiz de amistad. Elegí la respuesta que te parezca.</p>
+ <div class="tile"><h3 id="qtext">¿Qué animalito tenía que aparecer sí o sí en esta página?</h3><div id="answers"></div><p id="quizResult" class="lead"></p><button onclick="nextQ()">Siguiente pregunta ↗</button></div>
+</section>
+<section id="secretos">
+ <h2>🎁 Regalos secretos</h2><p>Hay regalitos que se desbloquean tocando las cajitas.</p>
+ <div class="grid">
+  <div class="tile"><div class="emoji">🎀</div><h3>Cajita violeta</h3><button onclick="reveal('s1')">Desenvolver</button><div id="s1" class="hidden-message">¡Sorpresaaaa! Vale por una tarde de charla, risas y ponerse al día. 💜</div></div>
+  <div class="tile"><div class="emoji">🎁</div><h3>Cajita misteriosa</h3><button onclick="reveal('s2')">Abrir</button><div id="s2" class="hidden-message">Tu misión: mandarme un audio contando el chisme más random de la semana. JAJAJA.</div></div>
+  <div class="tile"><div class="emoji">🌟</div><h3>Bonus secreto</h3><button onclick="reveal('s3')">Descubrir</button><div id="s3" class="hidden-message">No importa la distancia ni cuánto tardemos en hablar: me alegra tenerte en mi vida.</div></div>
+ </div>
+</section>
+<section id="sentimental">
+ <h2>🫶 Cosas que nunca te dije</h2>
+ <div class="letter"><p contenteditable="true">Capaz no te lo digo todos los días, pero valoro muchísimo nuestra amistad. Me gusta que podamos compartir momentos, reírnos de cualquier cosa y volver a encontrarnos. Gracias por ser mi Gua. 💜</p></div>
+ <button onclick="reveal('heart')">Hay algo más...</button><div id="heart" class="hidden-message">Sos una persona muy especial para mí. Ojalá nos queden muchísimas historias por vivir.</div>
+</section>
+<section id="delirio">
+ <h2>🤪 Zona del delirio</h2><p>Un espacio libre de seriedad. Tocá el botón para recibir una misión absurda.</p>
+ <div class="tile"><div class="emoji">🌀</div><h3 id="mission">Tu misión aparecerá acá...</h3><button onclick="mission()">Dame una misión random</button></div>
+ <div class="grid" style="margin-top:13px"><div class="tile"><h3>Pregunta importantísima</h3><p>Si fuéramos dos animales, ¿cuáles seríamos y por qué?</p></div><div class="tile"><h3>Debate serio</h3><p>¿Snoopy sabe más chismes que nosotras? Argumentá.</p></div></div>
+</section>
+<section id="capsula">
+ <h2>⏳ Cápsula del tiempo</h2><p>Un mensajito para abrir más adelante.</p>
+ <div class="tile"><div class="emoji">🕰️</div><h3>Para nuestras yo del futuro</h3><p contenteditable="true">Hola, nosotras del futuro. Ojalá sigamos teniendo mil cosas para contarnos, chistes que nadie más entiende y ganas de compartir momentos. No se olviden de lo mucho que se quieren. 💜</p><button onclick="reveal('future')">Abrir mensaje del futuro</button><div id="future" class="hidden-message">Promesa: volver a esta página y agregar un recuerdo nuevo. ✨</div></div>
+</section>
+<div class="edit-panel" id="editor">
+ <h2>🛠️ Modo edición</h2>
+ <p class="edit-note">Este prototipo guarda cambios en este navegador. Si compartís el archivo, los cambios que hagas vos no se sincronizan automáticamente en el celular de Gua. Para eso hace falta publicar la página y conectar un guardado online.</p>
+ <label><b>Título de portada</b><input id="editTitle" value="El universo de Bren y Gua"></label>
+ <label><b>Subtítulo</b><input id="editSubtitle" value="Dos lobas, mil historias y un montón de boludeces lindas. 💜"></label>
+ <label><b>Nuevo recuerdo o anécdota</b><textarea id="newMemory" placeholder="Escribí acá una anécdota de ustedes..."></textarea></label>
+ <button onclick="addMemory()">Agregar recuerdo</button>
+ <label style="display:block;margin-top:12px"><b>Agregar una foto</b><input type="file" id="photoInput" accept="image/*"></label>
+ <div id="photoPreview" class="grid"></div>
+ <button onclick="saveEdits()">Guardar cambios en este dispositivo</button>
+ <button onclick="exportPage()">Descargar mi página actualizada</button>
+</div>
+<div style="text-align:center;margin:22px 0"><button onclick="toggleEditor()">🔒 Modo edición</button></div>
+</main>
+<footer>Hecho con mucho cariño, un poquito de lila y demasiadas ocurrencias. 💜🐾</footer>
+<div id="toast"></div>
+<script>
+const sections=[...document.querySelectorAll('main section')];
+function show(id){sections.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'})}
+function reveal(id){document.getElementById(id).classList.toggle('show')}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2300)}
+function toggleEditor(){let p=document.getElementById('editor');p.classList.toggle('open');if(p.classList.contains('open'))p.scrollIntoView({behavior:'smooth'})}
+const questions=[
+ {q:'¿Qué animalito tenía que aparecer sí o sí en esta página?',a:['Snoopy','Un dinosaurio','Un pingüino'],c:0},
+ {q:'¿Qué no puede faltar en una amistad?',a:['Chismes y risas','Competencia por todo','Hablar solo los martes'],c:0},
+ {q:'¿Qué describe mejor esta página?',a:['Un trabajo práctico','Un universo de dos lobas','Una receta de milanesas'],c:1}
+];let qi=0;
+function renderQ(){let q=questions[qi];document.getElementById('qtext').textContent=q.q;document.getElementById('quizResult').textContent='';let a=document.getElementById('answers');a.innerHTML='';q.a.forEach((v,i)=>{let b=document.createElement('button');b.className='quiz-option';b.textContent=v;b.onclick=()=>{document.getElementById('quizResult').textContent=i===q.c?'¡Esa era! Punto para vos. 💜':'JAJAJA, respuesta incorrecta. ¡La próxima!';};a.appendChild(b)})}
+function nextQ(){qi=(qi+1)%questions.length;renderQ()}
+renderQ();
+const missions=['Mandá un audio diciendo “Snoopy es el jefe” con total seriedad.','Inventen un nombre para su dúo musical.','Describí a la otra con tres emojis.','Recuerden una anécdota que siempre las haga reír.','Hagan una competencia de quién manda el sticker más raro.'];
+function mission(){document.getElementById('mission').textContent=missions[Math.floor(Math.random()*missions.length)]}
+function addMemory(){let v=document.getElementById('newMemory').value.trim();if(!v)return toast('Escribí un recuerdo primero 💜');let d=document.createElement('div');d.className='letter';d.textContent=v;document.getElementById('memoryList').appendChild(d);document.getElementById('newMemory').value='';toast('Recuerdo agregado')}
+function saveEdits(){document.getElementById('mainTitle').textContent=document.getElementById('editTitle').value;document.getElementById('subtitle').textContent=document.getElementById('editSubtitle').value;try{localStorage.setItem('brenGuaTitle',document.getElementById('editTitle').value);localStorage.setItem('brenGuaSubtitle',document.getElementById('editSubtitle').value)}catch(e){}toast('Guardado en este dispositivo 💜')}
+function exportPage(){toast('Para exportar todos los cambios, usá Imprimir > Guardar como PDF o compartí el archivo original. La sincronización online requiere publicación.')}
+document.getElementById('photoInput').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);let d=document.createElement('div');d.className='polaroid';let im=document.createElement('img');im.src=u;im.style.width='100%';im.style.borderRadius='4px';d.appendChild(im);let p=document.createElement('p');p.textContent=f.name;d.appendChild(p);document.getElementById('photoPreview').appendChild(d)});
+try{let t=localStorage.getItem('brenGuaTitle'),s=localStorage.getItem('brenGuaSubtitle');if(t){document.getElementById('mainTitle').textContent=t;document.getElementById('editTitle').value=t}if(s){document.getElementById('subtitle').textContent=s;document.getElementById('editSubtitle').value=s}}catch(e){}
+</script>
+</body></html>
